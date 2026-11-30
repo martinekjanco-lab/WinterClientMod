@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "winterclient",
+  "version": "${version}",
+  "name": "Winter Client",
+  "description": "A lightweight icy-themed client-side utility mod.",
+  "authors": ["Winter Client"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.winterclient.WinterClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
