@@ -23,21 +23,23 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.12'
+          gradle-version: '9.2.0'
 
       - name: Find Gradle project
         run: |
           FILE=$(find . -maxdepth 5 \( -name settings.gradle -o -name settings.gradle.kts -o -name build.gradle -o -name build.gradle.kts \) -print -quit)
+
           if [ -z "$FILE" ]; then
             echo "No Gradle project found!"
             find . -maxdepth 4 -type f
             exit 1
           fi
+
           DIR=$(dirname "$FILE")
-          echo "PROJECT_DIR=$DIR" >> $GITHUB_ENV
+          echo "PROJECT_DIR=$DIR" >> "$GITHUB_ENV"
           echo "Found project in: $DIR"
 
-      - name: Build JAR
+      - name: Build Winter Client
         run: gradle -p "$PROJECT_DIR" build
 
       - name: Upload JAR
@@ -45,3 +47,4 @@ jobs:
         with:
           name: WinterClient
           path: ${{ env.PROJECT_DIR }}/build/libs/*.jar
+          if-no-files-found: error
